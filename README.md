@@ -22,7 +22,7 @@ Unlike heavyweight pentest agents, Engendrix:
 ## Install
 
 ```bash
-git clone https://github.com/juancampos77774444/engendrix.git
+git clone https://github.com/juancamp7777/engendrix.git
 cd engendrix
 pip install -e .            # core only (stdlib) — offline scanners work now
 pip install -e ".[llm]"     # add autonomous LLM-driven testing
