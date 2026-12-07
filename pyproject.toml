@@ -1,0 +1,48 @@
+[project]
+name = "engendrix"
+version = "0.1.0"
+description = "Open-source AI-driven application security testing — lightweight, Docker-free, offline-capable."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [{ name = "engendrix contributors" }]
+keywords = ["security", "pentest", "vulnerability", "scanner", "ai", "agent", "cli", "sast", "owasp"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Information Technology",
+  "Topic :: Security",
+  "License :: OSI Approved :: Apache Software License",
+  "Environment :: Console",
+  "Programming Language :: Python :: 3",
+]
+# Core has ZERO required third-party deps (stdlib only). LLM support is optional.
+dependencies = []
+
+[project.optional-dependencies]
+llm = ["litellm>=1.70"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+engendrix = "engendrix.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/juancampos77774444/engendrix"
+Issues = "https://github.com/juancampos77774444/engendrix/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["engendrix"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["E501"]
