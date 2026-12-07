@@ -71,6 +71,10 @@ def build_parser() -> argparse.ArgumentParser:
     checks = sub.add_parser("checks", help="List the built-in deterministic checks.")
     checks.add_argument("--kind", choices=["web", "code", "all"], default="all")
 
+    web = sub.add_parser("web", help="Start the web UI.")
+    web.add_argument("--host", default="0.0.0.0")
+    web.add_argument("--port", type=int, default=3000)
+
     return p
 
 
@@ -157,6 +161,10 @@ def main(argv: list[str] | None = None) -> int:
         return _run_scan(args)
     if args.command == "checks":
         return _run_checks(args)
+    if args.command == "web":
+        from engendrix.web import serve
+        serve(host=args.host, port=args.port)
+        return 0
     return 1
 
 
